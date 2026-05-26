@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Joona Park | 웹명함</title>
+    <title>박준화 | 웹명함</title>
     <meta
       name="description"
-      content="Joona Park의 개인 웹명함입니다. 연락처, 포트폴리오, 관심 분야를 한눈에 확인할 수 있습니다."
+      content="박준화의 개인 웹명함입니다. 연락처, 포트폴리오, 관심 분야를 한눈에 확인할 수 있습니다."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,18 +21,18 @@
       <section class="card hero-card">
         <div class="hero-copy">
           <p class="eyebrow">Web Business Card</p>
-          <h1>Joona Park</h1>
+          <h1>박준화</h1>
           <p class="subtext">
             제품과 경험을 연결하는 디자이너 & 개발자입니다. 새로운 서비스를
             만들고, 사용자에게 의미 있는 경험을 전달하는 데 집중합니다.
           </p>
           <div class="hero-actions">
-            <a href="mailto:hello@joonapark.dev" class="btn btn-primary">이메일 보내기</a>
+            <a href="mailto:gjoona59@gmail.com" class="btn btn-primary">이메일 보내기</a>
             <a href="#contact" class="btn btn-secondary">연락처 보기</a>
           </div>
         </div>
         <div class="hero-visual">
-          <img src="images/joona.jpg" alt="Joona Park 프로필 사진" />
+          <img src="images/joona.jpg" alt="박준화 프로필 사진" />
         </div>
       </section>
 
@@ -61,18 +61,46 @@
         <div class="contact-list">
           <div>
             <span class="label">이메일</span>
-            <a href="mailto:hello@joonapark.dev">hello@joonapark.dev</a>
+            <a href="mailto:gjoona59@gmail.com">gjoona59@gmail.com</a>
           </div>
-          <div>
+          <div class="contact-item">
             <span class="label">연락처</span>
-            <a href="tel:+821012345678">+82 10-1234-5678</a>
+            <div class="phone-row">
+              <a href="tel:+821097735391">010 9773 5391</a>
+              <button id="copyPhoneBtn" type="button" class="copy-btn">복사</button>
+            </div>
           </div>
           <div>
             <span class="label">위치</span>
-            <span>Seoul, South Korea</span>
+            <span>Pohang, South Korea</span>
+          </div>
+          <div>
+            <span class="label">블로그</span>
+            <a href="https://blog.naver.com/sesedol" target="_blank" rel="noreferrer">blog.naver.com/sesedol</a>
           </div>
         </div>
       </section>
     </main>
+
+    <script>
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('010 9773 5391');
+            copyPhoneBtn.textContent = '복사됨';
+            setTimeout(() => {
+              copyPhoneBtn.textContent = '복사';
+            }, 1600);
+          } catch (error) {
+            copyPhoneBtn.textContent = '실패';
+            setTimeout(() => {
+              copyPhoneBtn.textContent = '복사';
+            }, 1600);
+          }
+        });
+      }
+    </script>
   </body>
 </html>
